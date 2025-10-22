@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belmont North Property Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-home"></i> Belmont North Property Dashboard</h1>
+                <p>Real-time property insights and market analysis</p>
+            </div>
+            <div class="search-container">
+                <input type="text" id="suburbSearch" placeholder="Search by suburb..." value="Belmont North">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </header>
+
+        <!-- Analytics Dashboard -->
+        <section class="analytics-section">
+            <h2><i class="fas fa-chart-line"></i> Market Overview</h2>
+            <div class="analytics-grid" id="analyticsGrid">
+                <!-- Analytics cards will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Controls -->
+        <section class="controls-section">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="priceFilter">Price Range:</label>
+                    <select id="priceFilter">
+                        <option value="all">All Prices</option>
+                        <option value="under-800k">Under $800k</option>
+                        <option value="800k-1m">$800k - $1M</option>
+                        <option value="1m-1.5m">$1M - $1.5M</option>
+                        <option value="over-1.5m">Over $1.5M</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="bedroomFilter">Bedrooms:</label>
+                    <select id="bedroomFilter">
+                        <option value="all">All</option>
+                        <option value="1">1+</option>
+                        <option value="2">2+</option>
+                        <option value="3">3+</option>
+                        <option value="4">4+</option>
+                        <option value="5">5+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="propertyTypeFilter">Property Type:</label>
+                    <select id="propertyTypeFilter">
+                        <option value="all">All Types</option>
+                        <option value="House">House</option>
+                        <option value="Unit">Unit</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sortBy">Sort by:</label>
+                    <select id="sortBy">
+                        <option value="price-asc">Price (Low to High)</option>
+                        <option value="price-desc">Price (High to Low)</option>
+                        <option value="date-desc">Newest First</option>
+                        <option value="bedrooms-desc">Most Bedrooms</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Properties Grid -->
+            <section class="properties-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-building"></i> Properties</h2>
+                    <div class="view-toggle">
+                        <button id="gridViewBtn" class="active"><i class="fas fa-th"></i></button>
+                        <button id="listViewBtn"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+                <div class="properties-grid" id="propertiesGrid">
+                    <!-- Property cards will be populated by JavaScript -->
+                </div>
+                <div class="loading" id="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading properties...
+                </div>
+            </section>
+
+            <!-- Map Section -->
+            <section class="map-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-map-marker-alt"></i> Property Locations</h2>
+                </div>
+                <div id="map" class="map-container"></div>
+            </section>
+        </div>
+
+        <!-- Property Modal -->
+        <div id="propertyModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="modalContent">
+                    <!-- Modal content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
